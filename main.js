@@ -12,6 +12,7 @@ const buzz = p => { try { navigator.vibrate && navigator.vibrate(p) } catch (e) 
 const VIB = [200, 100, 200, 100, 320];
 async function sysNotify(title, body, tag) {
   try {
+    if (window.kirokuDesktop) { window.kirokuDesktop.notify(title, body, !!S.snd); return true }   // Windows app: a native pop-up
     if (!('Notification' in window) || Notification.permission != 'granted') return false;
     const o = { body, tag: tag || 'kiroku', renotify: false, icon: 'icon-192.png', badge: 'icon-192.png', vibrate: S.vib ? VIB : [], silent: !S.snd && !S.vib, data: { url: './#/watch' } };
     const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration();
@@ -20,13 +21,14 @@ async function sysNotify(title, body, tag) {
   } catch (e) { return false }
 }
 function alertUser(title, body, tag) {
-  if (S.snd) chime(); if (S.vib) buzz(VIB);
-  if (document.hidden) sysNotify(title, body, tag || 'kiroku-watch');
+  const desk = !!window.kirokuDesktop;   // the Windows app shows a pop-up whether or not the window is in front, and plays its own sound
+  if (S.snd && !desk) chime(); if (S.vib) buzz(VIB);
+  if (document.hidden || desk) sysNotify(title, body, tag || 'kiroku-watch');
 }
 const tapBuzz = () => { if (S.vib) buzz(18) };   // a light tick when something is saved
 
 /* ---------- versions: a one-time "what's new" and an update banner for people already running the app ---------- */
-const APP_VER = '2026.10.45';
+const APP_VER = '2026.10.46';
 const WHATS_NEW = [
   ['mail', 'Sign in with email', 'Type your email, then the 6-digit code we send you. No password, and it opens the same account as Google.'],
   ['monitoring', 'A simpler Analytics overview', 'Four key numbers and your best and worst day come first. The full list of stats is one tap away under All stats.'],
@@ -166,7 +168,7 @@ const A = {
   snd(el) { S.snd = S.snd ? 0 : 1; save(); el.classList.toggle('on', !!S.snd); el.setAttribute('aria-checked', !!S.snd); if (S.snd) chime() },
   vib(el) { S.vib = S.vib ? 0 : 1; save(); el.classList.toggle('on', !!S.vib); el.setAttribute('aria-checked', !!S.vib); if (S.vib) buzz(VIB) },
   pushtoggle() { pushState() == 'on' ? pushDisable() : pushEnable() }, pushtest() { pushTest() },
-  alerttest() { if (S.snd) chime(); if (S.vib) buzz(VIB); sysNotify('Kiroku test alert', 'This is how your reminders will sound and feel.', 'kiroku-test').then(ok => toast(ok ? 'Test alert sent' : (S.snd || S.vib ? 'Sound and vibration played. Turn on phone notifications to see it as a notification.' : 'Both are off in Settings'))) },
+  alerttest() { if (S.snd && !window.kirokuDesktop) chime(); if (S.vib) buzz(VIB); sysNotify('Kiroku test alert', 'This is how your reminders will sound and feel.', 'kiroku-test').then(ok => toast(ok ? 'Test alert sent' : (S.snd || S.vib ? 'Sound and vibration played. Turn on phone notifications to see it as a notification.' : 'Both are off in Settings'))) },
   rq(el) { const v = +el.dataset.v; D.res = v < 0 ? 'loss' : 'win'; D.r = Math.abs(v); D._dirty = 1; drawAdd() },
   caldy(el) { daySheet(el.dataset.v) },
   jmore() { U.j.lim = (U.j.lim || 120) + 120; jListOnly() },

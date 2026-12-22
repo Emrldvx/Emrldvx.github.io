@@ -1,4 +1,4 @@
 {
-  "version": "2026.10.45",
-  "summary": "Fixed the unreadable sidebar in light mode on desktop."
+  "version": "2026.10.46",
+  "summary": "Reminders pop up as notifications in the Windows app."
 }
