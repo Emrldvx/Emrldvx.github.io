@@ -26,7 +26,7 @@ function alertUser(title, body, tag) {
 const tapBuzz = () => { if (S.vib) buzz(18) };   // a light tick when something is saved
 
 /* ---------- versions: a one-time "what's new" and an update banner for people already running the app ---------- */
-const APP_VER = '2026.10.42';
+const APP_VER = '2026.10.43';
 const WHATS_NEW = [
   ['mail', 'Sign in with email', 'Type your email, then the 6-digit code we send you. No password, and it opens the same account as Google.'],
   ['monitoring', 'A simpler Analytics overview', 'Four key numbers and your best and worst day come first. The full list of stats is one tap away under All stats.'],
@@ -173,6 +173,7 @@ const A = {
   apkdl() { fetch('downloads/kiroku.apk', { method: 'HEAD' }).then(r => { if (!r.ok) throw 0; const a = document.createElement('a'); a.href = 'downloads/kiroku.apk'; a.download = 'kiroku.apk'; document.body.appendChild(a); a.click(); a.remove(); toast('Downloading kiroku.apk') }).catch(() => toast('The APK is not published yet. Use Install from the browser.')) },
   pwa() { const p = window._ip; if (p) { p.prompt(); p.userChoice.finally(() => { window._ip = null }) } else ask({ title: 'Install Kiroku', msg: /iPad|iPhone|iPod/.test(navigator.userAgent) ? 'Tap the Share button, then Add to Home Screen.' : 'Open the browser menu and choose Install app, or Add to Home screen.', ok: 'Got it' }) },
   flmodel(el) { flSetModel(el.dataset.v) },
+  flmode(el) { flSetMode(el.dataset.v) },
   pfmin(el) { U.pf.min = +el.dataset.v; setSeg(el.closest('.seg'), el.dataset.v); anTabRefresh() },
   pfsort(el) { U.pf.sort = el.dataset.v; anTabRefresh() },
   pfside(el) { U.pf.side = el.dataset.v; anTabRefresh() },

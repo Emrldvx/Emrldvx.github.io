@@ -44,7 +44,7 @@
   function cleanSetup(q) {
     if (!q || typeof q != 'object') return null;
     const n = clone(DEF); KEYS.forEach(k => { if (typeof q[k] == 'number') n[k] = q[k] });
-    n.model = q.model === 'real' ? 'real' : 'script'; n.mode = 'full'; n.gate = false;
+    n.model = q.model === 'real' ? 'real' : 'script'; n.mode = n.model == 'real' && ['target', 'custom'].includes(q.mode) ? q.mode : 'full'; n.gate = false;
     return ok(n) ? n : null;
   }
   function pool() { return jb ? S.trades.filter(t => t.instr == jb) : S.trades }
@@ -104,6 +104,8 @@
     return `${cap('tune', 'Setup')}
     ${seg('Compounding', [['real', 'Realistic'], ['script', 'Strategy script']], o.model, 'flmodel', 'full fl-model')}
     <div class="grp fl-fields">${main}</div>
+    ${o.model == 'real' ? `${seg('Take-home', [['full', 'Keep all'], ['target', 'Amount at target'], ['custom', 'Percent a round']], o.mode, 'flmode', 'full fl-model')}
+    ${o.mode != 'full' ? `<div class="grp fl-fields">${fr(o.mode == 'target' ? ['wd', 'Take-home amount', '$', 'any'] : ['wp', 'Take-home percentage', '%', 'any'])}</div><p class="foot">${o.mode == 'target' ? 'You take this much out of the account each time a round reaches its target.' : 'You take this share of the account out after every round.'}</p>` : ''}` : ''}
     <div id="fl_errs" role="alert"></div>
     <p class="foot" id="fl_modeh">${MODEL[o.model][1]}</p>
     <button type="button" class="btn g wide fl-reset" data-a="fl" data-fl="reset">${ic('refresh')} Reset to defaults</button>`;
@@ -119,10 +121,10 @@
     if (!rows.length) return '';
     const script = o.model == 'script', s = fsum(o, rows), z = rows[rows.length - 1], z0 = rows[0], rp = riskPct(), wa = Math.floor(o.n * o.wr / 100 + 1e-9);
     const big = script ? s.keep : s.end, hl = z.stalled ? 'Ending capital, stuck in round ' + z.i : 'Ending capital after ' + o.rounds + ' round' + (o.rounds > 1 ? 's' : '');
-    const sub = 'Starting with ' + m(o.cap) + '. Each round is one batch of ' + o.n + ' trades with exactly ' + wa + ' wins.' + (script ? ' You withdraw ' + m(s.tk) + ' and keep ' + m(s.keep) + '.' : '');
+    const sub = 'Starting with ' + m(o.cap) + '. Each round is one batch of ' + o.n + ' trades with exactly ' + wa + ' wins.' + (script || o.mode != 'full' ? ' You take home ' + m(s.tk) + (script ? '' : ' in total') + ' and keep ' + m(s.keep) + '.' : '');
     const p = o.wr / 100, cst = script ? 0 : (o.cost || 0), edge = p * (o.rr + 1) - 1 - cst, tt = edge > 0 ? Math.ceil(o.n * (o.mult - 1) / edge - 1e-9) : Infinity;
     const need = script ? z0.realNeed : z0.need;
-    const stats = dl([['Net profit', m(s.np), cl(s.np)], script ? ['Withdrawn', m(s.tk)] : null, ['Return', pc(s.ret), cl(s.ret)], ['Wins / losses', s.w + ' / ' + s.l],
+    const stats = dl([['Net profit', m(s.np), cl(s.np)], script || o.mode != 'full' ? ['Take-home', m(s.tk)] : null, ['Return', pc(s.ret), cl(s.ret)], ['Wins / losses', s.w + ' / ' + s.l],
       ['Risk per trade', m(z0.R) + ' · ' + rp.toFixed(1) + '%', rp > 5 ? 'loss' : ''], ['Trades to hit target', isFinite(tt) ? '~' + tt + ' (plan ' + o.n + ')' : 'Never at this win rate', isFinite(tt) && tt <= o.n ? 'win' : 'loss'], ['Wins needed', isFinite(need) ? need + ' of ' + o.n : '—']].filter(Boolean));
     const notes = warns(o, rows).map(x => note(x[0] == 'bad' ? 'bad' : x[0] == 'info' ? 'info' : 'warn', esc(x[1]))).join('');
     return `<div class="fl-top"><section class="headline" aria-label="Result"><p class="hl-l">${esc(hl)}</p><p class="hl-n fl-big" id="fl_big" data-to="${big}">${m(big)}</p><p class="hl-s">${esc(sub)}</p></section><div class="grp fl-statl"><div class="fl-prose">${stats}</div></div></div>
@@ -332,6 +334,7 @@
     const prev = clone(o); Object.assign(o, { wr: f.wr, rr: f.rr, n: Math.max(1, f.tpd) }); persist(); mcr = null; qm = null;
     flRefresh(); toast(`Filled from ${f.n} ${jb ? jb + ' ' : ''}trades: ${f.wr}% wins, ${f.rr}:1 reward, ${Math.max(1, f.tpd)} a day`, { undo() { o = prev; persist(); mcr = null; qm = null; flRefresh() } });
   }
+  window.flSetMode = function (v) { o.mode = ['target', 'custom'].includes(v) ? v : 'full'; persist(); mcr = null; qm = null; flRefresh() };
   window.flSetModel = function (v) { o.model = v == 'real' ? 'real' : 'script'; o.mode = 'full'; o.gate = false; persist(); mcr = null; qm = null; flRefresh() };
   window.flApply = function (f, label) { Object.assign(o, { wr: f.wr, rr: f.rr, n: Math.max(1, f.tpd) }); jb = label || ''; persist(); mcr = null; qm = null; U.fl = 'sim' };
   /* ---------- actions (wired through main.js: data-a="fl" and data-a="fltab") ---------- */

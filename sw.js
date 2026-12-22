@@ -1,6 +1,6 @@
 /* Kiroku service worker: offline shell. Same-origin files are served from cache and refreshed in the background,
    so a new deploy shows up on the next visit. Fonts are cached as they are used. Everything else (sign-in, sync) goes straight to the network. */
-const V = 'kiroku-v42', FONTS = 'kiroku-fonts-v1';
+const V = 'kiroku-v43', FONTS = 'kiroku-fonts-v1';
 const SHELL = ['./', 'index.html', 'styles.css', 'lock.js', 'core.js', 'cloud.js', 'firebase-config.js', 'trades.js', 'views.js', 'stats.js', 'settings.js', 'flip-core.js', 'flip.js', 'push.js', 'flip-worker.js', 'onboarding.js', 'main.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'privacy.html', 'terms.html'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())) });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k != V && k != FONTS).map(k => caches.delete(k)))).then(() => self.clients.claim())) });
