@@ -1,6 +1,6 @@
 'use strict';
 /* Kiroku settings: grouped list with drill-in pages, editors, appearance, data, and the Account (Google sign-in and sync) screens. */
-const PALN = [['', 'Default', '#F0602C'], ['sand', 'Sand', '#F9DBAC'], ['plum', 'Plum', '#7B2CBF'], ['mono', 'Black and white', '#FFFFFF']];
+const PALN = [['', 'Default', '#0E8F78'], ['sand', 'Sand', '#F9DBAC'], ['plum', 'Plum', '#7B2CBF'], ['mono', 'Black and white', '#FFFFFF']];
 const palName = () => (PALN.find(p => p[0] == (S.pal || '')) || PALN[0])[1];
 let LOCKOK = null; Lock.supported().then(v => { LOCKOK = v });
 const THEMES = [['', 'Auto'], ['light', 'Light'], ['dark', 'Dark']];

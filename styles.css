@@ -1004,3 +1004,43 @@ dialog.sh.in.view{opacity:1}
 /* email sign-in button sits under the Google button */
 .ebtn{margin-top:10px;background:var(--fill);color:var(--ink)}
 .ebtn .ms{font-size:1.25rem;width:1.25rem}
+
+/* ===== Playful layer: cream canvas, pastel panels, white pill rows, floating dark nav (Mobbin ref) ===== */
+:root{--bg:#F1EEE3;--card:#FFFFFF;--ink:#1C1C1B;--mute:#6C6A60;--line:#E6E2D3;--acc:#0E8F78;--accb:#FFFFFF;--lk:#0B7A66;--win:#1C9A5B;--loss:#E5484D;--amb:#C2760F;--fill:#EAE6D8;--thumb:#FFFFFF;--on:#FFFFFF;
+  --p1:#F9BDEB;--p2:#B1D6F3;--p3:#C3E4A6;--p4:#FBD99B;--nav:#232322;--navfg:#FFFFFF;
+  --fs-xs:.6875rem;--fs-s:.75rem;--fs-m:.8125rem;--fs-b:.875rem;--fs-l:.9375rem;--fs-xl:1rem;--fs-2xl:1.1875rem;--fs-3xl:1.5rem;--fs-4xl:2.25rem;
+  --r-s:12px;--r-m:20px;--r-l:28px}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-pal]){--bg:#171716;--card:#2A2A28;--ink:#F4F1E8;--mute:#A9A698;--line:#3A3A36;--acc:#2FC4A5;--accb:#0F1F1B;--lk:#5FDCC2;--win:#5FD3A3;--loss:#FF7B80;--amb:#F0B35A;--fill:#34342F;--thumb:#4A4A44;--on:#171716;--p1:#5A3553;--p2:#2F4A60;--p3:#3E5530;--p4:#5E4A25;--nav:#0C0C0B}}
+:root[data-theme="dark"]:not([data-pal]){--bg:#171716;--card:#2A2A28;--ink:#F4F1E8;--mute:#A9A698;--line:#3A3A36;--acc:#2FC4A5;--accb:#0F1F1B;--lk:#5FDCC2;--win:#5FD3A3;--loss:#FF7B80;--amb:#F0B35A;--fill:#34342F;--thumb:#4A4A44;--on:#171716;--p1:#5A3553;--p2:#2F4A60;--p3:#3E5530;--p4:#5E4A25;--nav:#0C0C0B}
+:root[data-pal]{--p1:var(--fill);--p2:var(--fill);--p3:var(--fill);--p4:var(--fill)}
+body{background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360' fill='none' stroke='%23000' stroke-opacity='.045' stroke-width='1.2'%3E%3Cpath d='M-20 70c60-40 110 30 170 0s100-50 230-10'/%3E%3Cpath d='M-20 110c60-40 110 30 170 0s100-50 230-10'/%3E%3Cpath d='M-20 150c60-40 110 30 170 0s100-50 230-10'/%3E%3Cpath d='M-20 250c70 40 120-30 190 0s90 40 210 0'/%3E%3Cpath d='M-20 290c70 40 120-30 190 0s90 40 210 0'/%3E%3C/svg%3E");background-attachment:fixed}
+:root[data-theme="dark"] body,:root:not([data-theme="light"]) body{background-blend-mode:normal}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) body{background-image:none}}
+:root[data-theme="dark"] body{background-image:none}
+/* headings: bold, tight, smaller */
+.vh h1,h1{font-weight:700;letter-spacing:-.02em;line-height:1.12}
+.cap{margin:20px 6px 8px;color:var(--ink);font-weight:600;letter-spacing:-.005em}
+/* pastel panels with white pill rows */
+.grp{background:var(--p1);border-radius:var(--r-l);padding:8px;display:flex;flex-direction:column;gap:6px;overflow:visible}
+.grp:nth-of-type(4n+2){background:var(--p2)}.grp:nth-of-type(4n+3){background:var(--p3)}.grp:nth-of-type(4n+4){background:var(--p4)}
+.grp>*{background:var(--card);border-radius:18px;overflow:hidden}
+.grp>*+*{border-top:0}
+.row{min-height:48px;padding:9px 14px}
+/* cards, buttons, chips, segments: pills */
+.card,.sh-card{border-radius:var(--r-l)}
+.btn{border-radius:999px;min-height:46px;font-size:var(--fs-m);font-weight:600}
+.btn.sm{border-radius:999px;min-height:40px}.btn.lg{border-radius:999px;min-height:50px}
+.chip{min-height:38px;background:var(--card);box-shadow:0 0 0 1px var(--line);font-size:var(--fs-s)}
+.chip.on{background:var(--acc);color:var(--accb);box-shadow:none}
+.seg{border-radius:999px;background:var(--card);box-shadow:0 0 0 1px var(--line);padding:3px}
+.seg .thumb,.seg .pill,.seg [class*=thumb]{border-radius:999px}
+.tile{border-radius:12px;background:var(--fill)}
+dialog.sh{border-radius:28px 28px 0 0}
+/* floating dark pill nav with teal active pill */
+#bn{background:var(--nav);border-radius:999px;box-shadow:0 10px 28px rgba(0,0,0,.28);height:60px;width:min(460px,calc(100% - 28px))}
+#bn .pill{background:var(--acc);border-radius:999px;top:6px;bottom:6px}
+.tab{color:color-mix(in srgb,var(--navfg) 72%,transparent);font-size:.625rem;min-height:48px;border-radius:999px;gap:1px}
+.tab .ms{font-size:1.375rem}
+.tab.on{color:#fff}
+.fab{background:var(--acc);color:#fff;box-shadow:0 8px 20px rgba(14,143,120,.4)}
+#side{background:var(--bg)}
