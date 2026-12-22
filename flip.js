@@ -11,7 +11,7 @@
   const HINT = { rr: 'A win pays this many times a loss', n: 'Trades per round, same risk each', mult: 'Capital to reach each round, as a multiple', cost: 'Spread and fees per trade, in R (Realistic)' };
   let jb = '', autoFilled = false;   // jb: which instrument the journal suggestion is based on
   const PRESETS = [['cons', 'Cautious', { rr: 2, n: 20, wr: 45, mult: 2, rounds: 4 }], ['bal', 'Balanced', { rr: 3, n: 13, wr: 35, mult: 3, rounds: 4 }], ['agg', 'Aggressive', { rr: 5, n: 13, wr: 30, mult: 3, rounds: 4 }]];
-  const TABS_FL = [['sim', 'Simulator'], ['risk', 'Risk'], ['chal', 'Challenges'], ['more', 'More']];
+  const TABS_FL = [['sim', 'Simulator'], ['risk', 'Risk'], ['more', 'More']];
   const clone = x => JSON.parse(JSON.stringify(x));
   const sh = v => '$' + (v >= 1e12 ? (v / 1e12).toFixed(1) + 'T' : v >= 1e9 ? (v / 1e9).toFixed(1) + 'B' : v >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : v >= 1e4 ? Math.round(v / 1e3) + 'K' : v >= 1e3 ? (v / 1e3).toFixed(1) + 'K' : Math.round(v));
   const cl = x => x > 0.005 ? 'win' : x < -0.005 ? 'loss' : '';
@@ -107,10 +107,9 @@
     <div id="fl_errs" role="alert"></div>
     ${journalCard()}
     <div class="chips fl-presets" role="group" aria-label="Presets">${PRESETS.map(([k, l]) => `<button type="button" class="chip" data-a="fl" data-fl="preset" data-v="${k}">${l}</button>`).join('')}</div>
-    <details class="more2 fl-adv"${advErr() ? ' open' : ''}><summary class="row row-sum"><span class="row-l">More settings and help</span>${ic('keyboard_arrow_down', 'row-ch')}</summary>
+    <details class="more2 fl-adv"${advErr() ? ' open' : ''}><summary class="row row-sum"><span class="row-l">More settings</span>${ic('keyboard_arrow_down', 'row-ch')}</summary>
      <div class="grp fl-fields">${adv}</div>
      <p class="foot" id="fl_modeh">${MODEL[o.model][1]}</p>
-     <div class="grp"><div class="fl-prose"><ul><li><b>Round:</b> one batch of trades aiming to multiply the capital by the target.</li><li><b>Take-home:</b> in the script, the full target, which becomes the next round's capital whether or not the trades got there.</li><li><b>Wins needed:</b> the wins that really reach the target once the losing trades are paid for.</li><li><b>Risk per trade</b> is capital divided by trades in the round.</li></ul></div></div>
      <button type="button" class="btn g wide fl-reset" data-a="fl" data-fl="reset">${ic('refresh')} Reset to defaults</button></details>`;
   }
   const advErr = () => { const e = validate(o); return ['mult', 'cost'].some(k => e[k]) };
@@ -126,16 +125,20 @@
     const big = script ? s.keep : s.end, hl = (script ? 'Take-home after ' : 'Ending capital after ') + o.rounds + ' round' + (o.rounds > 1 ? 's' : '');
     const sentence = script ? (s.hits == rows.length ? `Your trades reach the ${o.mult}× target in every round.` : `Your trades reach ${o.mult}× in ${s.hits} of ${rows.length} rounds. On their own they leave ${m(z.E)}.`)
       : z.stalled ? `Stalls in round ${z.i} and cannot continue.` : s.np < 0 ? `Loses ${m(-s.np)} over ${o.rounds} round${o.rounds > 1 ? 's' : ''}.` : `Reaches ${o.mult}× in ${rows.filter(r => r.hit).length} of ${rows.length} rounds.`;
-    const stats = script ? [['rounds on target', s.hits + ' of ' + rows.length, s.hits == rows.length ? 'win' : 'loss'], ['risk per trade', rp.toFixed(1) + '%', rp > 5 ? 'loss' : ''], ['wins needed · you expect ' + z0.W, isFinite(z0.realNeed) ? z0.realNeed : '—', z0.realNeed > z0.W ? 'loss' : 'win']]
-      : [['net profit', m(s.np), cl(s.np)], ['return', pc(s.ret), cl(s.ret)], ['risk per trade', rp.toFixed(1) + '%', rp > 5 ? 'loss' : '']];
+    const R0 = rows[0].R, p = o.wr / 100, cst = o.model == 'script' ? 0 : (o.cost || 0), edge = p * (o.rr + 1) - 1 - cst;
+    const tt = edge > 0 ? Math.ceil(o.n * (o.mult - 1) / edge - 1e-9) : Infinity;
+    const need = script ? z0.realNeed : z0.need;
+    const stats = [['risk per trade', m(R0) + '<small> · ' + rp.toFixed(1) + '%</small>', rp > 5 ? 'loss' : ''],
+      ['trades to hit target', isFinite(tt) ? '~' + tt + '<small> · plan ' + o.n + '</small>' : 'never', isFinite(tt) && tt <= o.n ? 'win' : 'loss'],
+      ['wins needed', isFinite(need) ? need + '<small> of ' + o.n + '</small>' : '—', need > z0.W ? 'loss' : 'win'],
+      script ? ['rounds on target', s.hits + ' of ' + rows.length, s.hits == rows.length ? 'win' : 'loss'] : ['net profit', m(s.np), cl(s.np)]];
     const w = warns(o, rows), first = w.find(x => x[0] == 'bad') || null, rest = w.filter(x => x !== first).map(x => x[1]);
     if (rp > 5) rest.unshift(`Risking ${rp.toFixed(1)}% of capital per trade is aggressive: a losing streak can erase the account quickly. More trades per round lowers it.`);
-    return `<div class="fl-top"><section class="headline" aria-label="Result"><p class="hl-l">${esc(hl)}</p><p class="hl-n fl-big" id="fl_big" data-to="${big}">${m(big)}</p><p class="hl-s">${esc(sentence)}</p></section>${stat3(stats)}</div>
+    return `<div class="fl-top"><section class="headline" aria-label="Result"><p class="hl-l">${esc(hl)}</p><p class="hl-n fl-big" id="fl_big" data-to="${big}">${m(big)}</p><p class="hl-s">${esc(sentence)}</p></section>${stat4(stats)}</div>
     <div class="fl-rest">${first ? note('bad', esc(first[1])) : ''}
     <section class="card"><div class="card-h"><h2>Capital by round</h2></div><div id="fl_ch" class="chartbox"></div><p class="foot fl-leg"><i class="k0"></i>Start <i class="k1"></i>${script ? 'After trades' : 'End'} <i class="k2"></i>Target</p></section>
     ${more('Round by round', rows.map(roundHtml).join(''), true)}
-    ${rest.length ? more(rest.length + ' more note' + (rest.length > 1 ? 's' : ''), '<ul>' + rest.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>') : ''}
-    <p class="foot fl-pf">A projection, not advice or a guarantee.</p></div>`;
+        <p class="foot fl-pf">A projection, not advice or a guarantee.</p></div>`;
   }
   const simHtml = () => `<div class="fl-sim"><div class="fl-set">${setupHtml()}</div><div id="fl_out" class="fl-res">${recalc() ? outHtml() : ''}</div></div>`;
   const invalidHtml = () => `<div class="card">${emptyState('calculate', 'Fix the setup first', 'Some setup values are not valid, so there is nothing to simulate yet.', '<button type="button" class="btn" data-a="fltab" data-v="sim">Open the simulator</button>')}</div>`;
@@ -188,7 +191,7 @@
     <p class="foot">Flip is saved with your journal, so it is included in backups and account sync.</p>
     <p class="foot">Projections, not financial advice or a guarantee. Risking capital divided by trade count is an aggressive allocation. Understand it before using it with real or funded accounts.</p>`;
   }
-  const tabHtml = () => U.fl == 'risk' ? riskHtml() : U.fl == 'chal' ? chalHtml() : U.fl == 'more' ? moreHtml() : simHtml();
+  const tabHtml = () => (['sim', 'risk', 'more'].includes(U.fl) || (U.fl = 'sim'), U.fl) == 'risk' ? riskHtml() : U.fl == 'more' ? moreHtml() : simHtml();
 
   /* ---------- charts (drawn at the real width so text stays readable) ---------- */
   const bw_ = box => Math.max(240, Math.round(box.clientWidth));
