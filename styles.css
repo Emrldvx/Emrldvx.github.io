@@ -1049,3 +1049,9 @@ dialog.sh{border-radius:28px 28px 0 0}
 .chip{min-height:40px}
 .btn.sm{min-height:40px}
 .fab{box-shadow:0 8px 20px rgba(10,122,102,.4)}
+
+.seg.sm button{min-height:40px}
+.tag{background:color-mix(in srgb,var(--fill) 70%,#fff)}
+.tag.win{color:#0F6B3C}.tag.loss{color:#B22B30}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .tag.win{color:var(--win)}:root:not([data-theme="light"]) .tag.loss{color:var(--loss)}}
+:root[data-theme="dark"] .tag.win{color:var(--win)}:root[data-theme="dark"] .tag.loss{color:var(--loss)}
