@@ -26,7 +26,7 @@ function alertUser(title, body, tag) {
 const tapBuzz = () => { if (S.vib) buzz(18) };   // a light tick when something is saved
 
 /* ---------- versions: a one-time "what's new" and an update banner for people already running the app ---------- */
-const APP_VER = '2026.10.39';
+const APP_VER = '2026.10.40';
 const WHATS_NEW = [
   ['mail', 'Sign in with email', 'Type your email, then the 6-digit code we send you. No password, and it opens the same account as Google.'],
   ['monitoring', 'A simpler Analytics overview', 'Four key numbers and your best and worst day come first. The full list of stats is one tap away under All stats.'],
@@ -156,7 +156,6 @@ const A = {
   },
   lockafter(el) { Lock.setAfter(+el.dataset.v); setSeg(el.closest('.seg'), el.dataset.v) },
   theme(el) { S.theme = el.dataset.v; applyTh(); save(); setSeg(el.closest('.seg'), S.theme) },
-  pal(el) { S.pal = el.dataset.v; applyTh(); save(); render({ anim: 'none' }) },
   dlbk() { dlbk() }, bktext() { bkTextSheet() }, restore() { restoreFrom($('#bk').value) },
   replay() { startOnboarding(true) },
   /* flip calculator */
@@ -262,7 +261,7 @@ function uiSync() {
 }
 Cloud.init({
   key: K, get: () => S, seed, persist: () => { lsSet(K, JSON.stringify(S)) },
-  reset: empty => { const keep = { theme: S.theme, pal: S.pal, lastBk: S.lastBk }; S = Object.assign(blank(), keep); if (empty) { S.accs = []; S.strats = [] } lsSet(K, JSON.stringify(S)); applyTh() },
+  reset: empty => { const keep = { theme: S.theme, lastBk: S.lastBk }; S = Object.assign(blank(), keep); if (empty) { S.accs = []; S.strats = [] } lsSet(K, JSON.stringify(S)); applyTh() },
   ensureBasics: () => { const d = seed(); if (!S.accs.length) S.accs = d.accs; if (!S.strats.length) S.strats = d.strats },
   refresh: renderSoon, ui: uiSync, tick: () => $$('[data-ago]').forEach(e => { e.textContent = agoT(+e.dataset.ago || 0) }), err
 });

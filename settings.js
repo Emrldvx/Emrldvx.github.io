@@ -1,12 +1,10 @@
 'use strict';
 /* Kiroku settings: grouped list with drill-in pages, editors, appearance, data, and the Account (Google sign-in and sync) screens. */
-const PALN = [['', 'Default', '#0E8F78'], ['sand', 'Sand', '#F9DBAC'], ['plum', 'Plum', '#7B2CBF'], ['mono', 'Black and white', '#FFFFFF']];
-const palName = () => (PALN.find(p => p[0] == (S.pal || '')) || PALN[0])[1];
 let LOCKOK = null; Lock.supported().then(v => { LOCKOK = v });
 const THEMES = [['', 'Auto'], ['light', 'Light'], ['dark', 'Dark']];
 function applyTh() {
-  if (S.pal && !PALN.some(p => p[0] == S.pal)) S.pal = '';   // a retired palette falls back to the default
-  const d = document.documentElement; S.theme ? d.dataset.theme = S.theme : delete d.dataset.theme; S.pal ? d.dataset.pal = S.pal : delete d.dataset.pal;
+  S.pal = '';
+  const d = document.documentElement; S.theme ? d.dataset.theme = S.theme : delete d.dataset.theme; delete d.dataset.pal;
   requestAnimationFrame(() => {   // browser chrome follows the page background of the active theme
     const bg = getComputedStyle(d).getPropertyValue('--bg').trim() || '#F2F2F7';
     $$('meta[name=theme-color]').forEach(m => m.remove());
@@ -46,8 +44,7 @@ VIEWS.settings = function (sub, id) {
    <p class="foot">Tap a rule to rename it, change its weight or delete it. Weight is how much a rule counts toward your rules-followed score; 1 is equal. Drag the handle to reorder.</p>
    ${S.strats.length > 1 ? `<button type="button" class="btn g d wide" data-a="stdel" data-v="${s.id}">${ic('delete')} Delete strategy</button>` : ''}`;
   }
-  if (sub == 'appearance') return vhead('Appearance', { back: back1, noacct: true }) + `<h3 class="cap">Theme</h3><div class="grp"><div class="row seg-row">${seg('Theme', THEMES, S.theme || '', 'theme', 'full')}</div></div>
-   <h3 class="cap">Palette</h3><div class="grp" role="radiogroup" aria-label="Palette">${PALN.map(([k, n, c]) => `<button type="button" role="radio" aria-checked="${(S.pal || '') == k}" class="row link" data-a="pal" data-v="${k}"><i class="swatch" style="background:${c}"></i><span class="row-l">${n}</span>${(S.pal || '') == k ? ic('check', 'row-ch on') : ''}</button>`).join('')}</div><p class="foot">Theme and palette stay on this device.</p>`;
+  if (sub == 'appearance') return vhead('Appearance', { back: back1, noacct: true }) + `<h3 class="cap">Theme</h3><div class="grp"><div class="row seg-row">${seg('Theme', THEMES, S.theme || '', 'theme', 'full')}</div></div><p class="foot">Light or dark stays on this device.</p>`;
   if (sub == 'privacy') return privacyView();
   if (sub == 'security') { const on = Lock.enabled(); return vhead('App lock', { back: back1, noacct: true, sub: 'Keep your journal private on this phone.' }) + `<div class="grp">
    <div class="row"><span class="row-ic tile">${ic('fingerprint')}</span><span class="row-t"><b>Unlock with fingerprint or face</b><small>${LOCKOK === false ? 'Not available on this device or browser' : 'Your phone’s PIN or pattern works as a backup'}</small></span>${sw(on, 'lockt', 'Unlock with fingerprint or face', LOCKOK === false && !on ? 'disabled' : '')}</div>
@@ -77,7 +74,7 @@ VIEWS.settings = function (sub, id) {
   if (sub == 'account') return acctv();
   const nR = sum(S.strats.map(s => s.rules.filter(r => r.on).length));
   return vhead('Settings', { noacct: true }) + `<div class="grp acct-card">${profileRow()}${acctRow()}</div><h3 class="cap">Trading</h3><div class="grp">${link('settings/limits', 'speed', 'Daily limits', pl(S.limit, 'trade') + ' a day')}${link('settings/accounts', 'account_balance_wallet', 'Accounts', pl(S.accs.filter(a => !a.arch).length, 'account'))}${link('settings/strategies', 'rule', 'Strategies and rules', pl(nR, 'rule'))}</div>
-   <h3 class="cap">Preferences</h3><div class="grp">${link('settings/appearance', 'palette', 'Appearance', (THEMES.find(t => t[0] == S.theme) || THEMES[0])[1] + ' · ' + palName())}${link('settings/security', 'fingerprint', 'App lock', Lock.enabled() ? 'On' : 'Off')}${link('settings/privacy', 'shield', 'Sharing and privacy', PV.share ? 'Sharing' : '')}${link('settings/alerts', 'notifications_active', 'Alerts', (S.snd ? 'Sound' : 'No sound') + ' · ' + (S.vib ? 'Vibration' : 'No vibration'))}${link('settings/install', 'install_mobile', 'Install app', 'Free')}${link('settings/data', 'database', 'Data and backup', S.lastBk ? 'Backed up ' + new Date(S.lastBk).toLocaleDateString() : 'No backup yet')}</div>
+   <h3 class="cap">Preferences</h3><div class="grp">${link('settings/appearance', 'palette', 'Appearance', (THEMES.find(t => t[0] == S.theme) || THEMES[0])[1])}${link('settings/security', 'fingerprint', 'App lock', Lock.enabled() ? 'On' : 'Off')}${link('settings/privacy', 'shield', 'Sharing and privacy', PV.share ? 'Sharing' : '')}${link('settings/alerts', 'notifications_active', 'Alerts', (S.snd ? 'Sound' : 'No sound') + ' · ' + (S.vib ? 'Vibration' : 'No vibration'))}${link('settings/install', 'install_mobile', 'Install app', 'Free')}${link('settings/data', 'database', 'Data and backup', S.lastBk ? 'Backed up ' + new Date(S.lastBk).toLocaleDateString() : 'No backup yet')}</div>
    <h3 class="cap">About</h3><div class="grp">${link('settings/about', 'info', 'About Kiroku', '')}<a class="row link" href="welcome/"><span class="row-ic tile">${ic('open_in_new')}</span><span class="row-l">Kiroku website</span>${ic('chevron_right', 'row-ch')}</a></div>`;
 };
 

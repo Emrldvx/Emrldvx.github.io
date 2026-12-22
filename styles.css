@@ -3,15 +3,6 @@
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000000;--card:#0F2A22;--ink:#FFFFFF;--mute:#A8C7BC;--line:#24483D;--acc:#F0602C;--accb:#0B1F19;--lk:#E8C79A;--win:#5FD3A3;--loss:#FF7A85;--amb:#E8C79A;--fill:#17382E;--thumb:#2C6557;--on:#0B1F19}}
 :root[data-theme="dark"]{--bg:#000000;--card:#0F2A22;--ink:#FFFFFF;--mute:#A8C7BC;--line:#24483D;--acc:#F0602C;--accb:#0B1F19;--lk:#E8C79A;--win:#5FD3A3;--loss:#FF7A85;--amb:#E8C79A;--fill:#17382E;--thumb:#2C6557;--on:#0B1F19}
 /* palettes */
-:root[data-pal="sand"]{--bg:#FBF1DC;--card:#FFFBF2;--ink:#11322A;--mute:#4A6A5F;--line:#E6D3AE;--acc:#C93E12;--accb:#FFFFFF;--lk:#8A5420;--win:#1B7A55;--loss:#B3263B;--amb:#8A5200;--fill:#F3E3C0;--thumb:#FFFFFF;--on:#FFFFFF}
-@media(prefers-color-scheme:dark){:root[data-pal="sand"]:not([data-theme="light"]){--bg:#000000;--card:#0F2A22;--ink:#FFFFFF;--mute:#A8C7BC;--line:#24483D;--acc:#F0602C;--accb:#0B1F19;--lk:#E8C79A;--win:#5FD3A3;--loss:#FF7A85;--amb:#E8C79A;--fill:#17382E;--thumb:#2C6557;--on:#0B1F19}}
-:root[data-pal="sand"][data-theme="dark"]{--bg:#000000;--card:#0F2A22;--ink:#FFFFFF;--mute:#A8C7BC;--line:#24483D;--acc:#F0602C;--accb:#0B1F19;--lk:#E8C79A;--win:#5FD3A3;--loss:#FF7A85;--amb:#E8C79A;--fill:#17382E;--thumb:#2C6557;--on:#0B1F19}
-:root[data-pal="plum"]{--bg:#F3E6F7;--card:#FAF2FC;--ink:#2B0F3A;--mute:#6B4A80;--line:#DCC4E6;--acc:#7B2CBF;--accb:#fff;--lk:#7B2CBF;--win:#186D48;--loss:#B22B43;--amb:#904E00;--fill:#E8D3EF;--thumb:#FDF8FE;--on:#FFFFFF}
-@media(prefers-color-scheme:dark){:root[data-pal="plum"]:not([data-theme="light"]){--bg:#1A0B25;--card:#2A1639;--ink:#F5E8FB;--mute:#B08FC7;--line:#43275A;--acc:#B66DFF;--accb:#1A0B25;--lk:#D2A3FF;--win:#4CD494;--loss:#FF5C7A;--amb:#FFB454;--fill:#36204B;--thumb:#5A3A78;--on:#000000}}
-:root[data-pal="plum"][data-theme="dark"]{--bg:#1A0B25;--card:#2A1639;--ink:#F5E8FB;--mute:#B08FC7;--line:#43275A;--acc:#B66DFF;--accb:#1A0B25;--lk:#D2A3FF;--win:#4CD494;--loss:#FF5C7A;--amb:#FFB454;--fill:#36204B;--thumb:#5A3A78;--on:#000000}
-:root[data-pal="mono"]{--bg:#000;--card:#0D0D0D;--ink:#FFFFFF;--mute:#A8A8A8;--line:#262626;--acc:#FFFFFF;--accb:#000;--lk:#53A995;--win:#53A995;--loss:#E04C50;--amb:#F9DBAC;--fill:#171717;--thumb:#2E2E2E;--on:#000000}
-@media(prefers-color-scheme:dark){:root[data-pal="mono"]:not([data-theme="light"]){--bg:#000;--card:#0D0D0D;--ink:#FFFFFF;--mute:#A8A8A8;--line:#262626;--acc:#FFFFFF;--accb:#000;--lk:#53A995;--win:#53A995;--loss:#E04C50;--amb:#F9DBAC;--fill:#171717;--thumb:#2E2E2E;--on:#000000}}
-:root[data-pal="mono"][data-theme="dark"]{--bg:#000;--card:#0D0D0D;--ink:#FFFFFF;--mute:#A8A8A8;--line:#262626;--acc:#FFFFFF;--accb:#000;--lk:#53A995;--win:#53A995;--loss:#E04C50;--amb:#F9DBAC;--fill:#171717;--thumb:#2E2E2E;--on:#000000}
 
 /* ===== Kiroku · app styles. Poppins + Material Symbols Rounded. Tokens first, then base, layout, components, sheets, onboarding, motion. ===== */
 
@@ -1010,9 +1001,8 @@ dialog.sh.in.view{opacity:1}
   --p1:#F9BDEB;--p2:#B1D6F3;--p3:#C3E4A6;--p4:#FBD99B;--nav:#232322;--navfg:#FFFFFF;
   --fs-xs:.6875rem;--fs-s:.75rem;--fs-m:.8125rem;--fs-b:.875rem;--fs-l:.9375rem;--fs-xl:1rem;--fs-2xl:1.1875rem;--fs-3xl:1.5rem;--fs-4xl:2.25rem;
   --r-s:12px;--r-m:20px;--r-l:28px}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-pal]){--bg:#171716;--card:#2A2A28;--ink:#F4F1E8;--mute:#A9A698;--line:#3A3A36;--acc:#2FC4A5;--accb:#0F1F1B;--lk:#5FDCC2;--win:#5FD3A3;--loss:#FF7B80;--amb:#F0B35A;--fill:#34342F;--thumb:#4A4A44;--on:#171716;--p1:#5A3553;--p2:#2F4A60;--p3:#3E5530;--p4:#5E4A25;--nav:#0C0C0B}}
-:root[data-theme="dark"]:not([data-pal]){--bg:#171716;--card:#2A2A28;--ink:#F4F1E8;--mute:#A9A698;--line:#3A3A36;--acc:#2FC4A5;--accb:#0F1F1B;--lk:#5FDCC2;--win:#5FD3A3;--loss:#FF7B80;--amb:#F0B35A;--fill:#34342F;--thumb:#4A4A44;--on:#171716;--p1:#5A3553;--p2:#2F4A60;--p3:#3E5530;--p4:#5E4A25;--nav:#0C0C0B}
-:root[data-pal]{--p1:var(--fill);--p2:var(--fill);--p3:var(--fill);--p4:var(--fill)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171716;--card:#2A2A28;--ink:#F4F1E8;--mute:#A9A698;--line:#3A3A36;--acc:#2FC4A5;--accb:#0F1F1B;--lk:#5FDCC2;--win:#5FD3A3;--loss:#FF7B80;--amb:#F0B35A;--fill:#34342F;--thumb:#4A4A44;--on:#171716;--p1:#5A3553;--p2:#2F4A60;--p3:#3E5530;--p4:#5E4A25;--nav:#0C0C0B}}
+:root[data-theme="dark"]{--bg:#171716;--card:#2A2A28;--ink:#F4F1E8;--mute:#A9A698;--line:#3A3A36;--acc:#2FC4A5;--accb:#0F1F1B;--lk:#5FDCC2;--win:#5FD3A3;--loss:#FF7B80;--amb:#F0B35A;--fill:#34342F;--thumb:#4A4A44;--on:#171716;--p1:#5A3553;--p2:#2F4A60;--p3:#3E5530;--p4:#5E4A25;--nav:#0C0C0B}
 body{background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360' fill='none' stroke='%23000' stroke-opacity='.045' stroke-width='1.2'%3E%3Cpath d='M-20 70c60-40 110 30 170 0s100-50 230-10'/%3E%3Cpath d='M-20 110c60-40 110 30 170 0s100-50 230-10'/%3E%3Cpath d='M-20 150c60-40 110 30 170 0s100-50 230-10'/%3E%3Cpath d='M-20 250c70 40 120-30 190 0s90 40 210 0'/%3E%3Cpath d='M-20 290c70 40 120-30 190 0s90 40 210 0'/%3E%3C/svg%3E");background-attachment:fixed}
 :root[data-theme="dark"] body,:root:not([data-theme="light"]) body{background-blend-mode:normal}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) body{background-image:none}}
