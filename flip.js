@@ -100,17 +100,13 @@
   }
   function setupHtml() {
     const fr = ([k, l, u, st]) => `<label class="row"${k == 'cost' ? ' id="fl_rcost"' + (o.model == 'script' ? ' hidden' : '') : ''}><span class="row-l">${HINT[k] ? `${l}<small class="fl-hint">${HINT[k]}</small>` : l}</span>${u ? `<span class="mute fl-u" aria-hidden="true">${u}</span>` : ''}<input id="fl_${k}" class="row-in fl-num" data-fk="${k}" type="number" inputmode="${st == '1' ? 'numeric' : 'decimal'}" step="${st}" value="${num(o[k])}" aria-invalid="false"></label>`;
-    const main = FD.slice(0, 5).map(fr).join(''), adv = FD.slice(5).map(fr).join('');
+    const main = FD.slice(0, 6).map(fr).join('');
     return `${cap('tune', 'Setup')}
-    ${seg('Model', [['real', 'Realistic'], ['script', 'Strategy script']], o.model, 'flmodel', 'full fl-model')}
+    ${seg('Compounding', [['real', 'Realistic'], ['script', 'Strategy script']], o.model, 'flmodel', 'full fl-model')}
     <div class="grp fl-fields">${main}</div>
     <div id="fl_errs" role="alert"></div>
-    ${journalCard()}
-    <div class="chips fl-presets" role="group" aria-label="Presets">${PRESETS.map(([k, l]) => `<button type="button" class="chip" data-a="fl" data-fl="preset" data-v="${k}">${l}</button>`).join('')}</div>
-    <details class="more2 fl-adv"${advErr() ? ' open' : ''}><summary class="row row-sum"><span class="row-l">More settings</span>${ic('keyboard_arrow_down', 'row-ch')}</summary>
-     <div class="grp fl-fields">${adv}</div>
-     <p class="foot" id="fl_modeh">${MODEL[o.model][1]}</p>
-     <button type="button" class="btn g wide fl-reset" data-a="fl" data-fl="reset">${ic('refresh')} Reset to defaults</button></details>`;
+    <p class="foot" id="fl_modeh">${MODEL[o.model][1]}</p>
+    <button type="button" class="btn g wide fl-reset" data-a="fl" data-fl="reset">${ic('refresh')} Reset to defaults</button>`;
   }
   const advErr = () => { const e = validate(o); return ['mult', 'cost'].some(k => e[k]) };
   function roundHtml(x) {
@@ -121,24 +117,18 @@
   }
   function outHtml() {
     if (!rows.length) return '';
-    const script = o.model == 'script', s = fsum(o, rows), z = rows[rows.length - 1], z0 = rows[0], rp = riskPct();
-    const big = script ? s.keep : s.end, hl = (script ? 'Take-home after ' : 'Ending capital after ') + o.rounds + ' round' + (o.rounds > 1 ? 's' : '');
-    const sentence = script ? (s.hits == rows.length ? `Your trades reach the ${o.mult}× target in every round.` : `Your trades reach ${o.mult}× in ${s.hits} of ${rows.length} rounds. On their own they leave ${m(z.E)}.`)
-      : z.stalled ? `Stalls in round ${z.i} and cannot continue.` : s.np < 0 ? `Loses ${m(-s.np)} over ${o.rounds} round${o.rounds > 1 ? 's' : ''}.` : `Reaches ${o.mult}× in ${rows.filter(r => r.hit).length} of ${rows.length} rounds.`;
-    const R0 = rows[0].R, p = o.wr / 100, cst = o.model == 'script' ? 0 : (o.cost || 0), edge = p * (o.rr + 1) - 1 - cst;
-    const tt = edge > 0 ? Math.ceil(o.n * (o.mult - 1) / edge - 1e-9) : Infinity;
+    const script = o.model == 'script', s = fsum(o, rows), z = rows[rows.length - 1], z0 = rows[0], rp = riskPct(), wa = Math.floor(o.n * o.wr / 100 + 1e-9);
+    const big = script ? s.keep : s.end, hl = z.stalled ? 'Ending capital, stuck in round ' + z.i : 'Ending capital after ' + o.rounds + ' round' + (o.rounds > 1 ? 's' : '');
+    const sub = 'Starting with ' + m(o.cap) + '. Each round is one batch of ' + o.n + ' trades with exactly ' + wa + ' wins.' + (script ? ' You withdraw ' + m(s.tk) + ' and keep ' + m(s.keep) + '.' : '');
+    const p = o.wr / 100, cst = script ? 0 : (o.cost || 0), edge = p * (o.rr + 1) - 1 - cst, tt = edge > 0 ? Math.ceil(o.n * (o.mult - 1) / edge - 1e-9) : Infinity;
     const need = script ? z0.realNeed : z0.need;
-    const stats = [['risk per trade', m(R0) + '<small> · ' + rp.toFixed(1) + '%</small>', rp > 5 ? 'loss' : ''],
-      ['trades to hit target', isFinite(tt) ? '~' + tt + '<small> · plan ' + o.n + '</small>' : 'never', isFinite(tt) && tt <= o.n ? 'win' : 'loss'],
-      ['wins needed', isFinite(need) ? need + '<small> of ' + o.n + '</small>' : '—', need > z0.W ? 'loss' : 'win'],
-      script ? ['rounds on target', s.hits + ' of ' + rows.length, s.hits == rows.length ? 'win' : 'loss'] : ['net profit', m(s.np), cl(s.np)]];
-    const w = warns(o, rows), first = w.find(x => x[0] == 'bad') || null, rest = w.filter(x => x !== first).map(x => x[1]);
-    if (rp > 5) rest.unshift(`Risking ${rp.toFixed(1)}% of capital per trade is aggressive: a losing streak can erase the account quickly. More trades per round lowers it.`);
-    return `<div class="fl-top"><section class="headline" aria-label="Result"><p class="hl-l">${esc(hl)}</p><p class="hl-n fl-big" id="fl_big" data-to="${big}">${m(big)}</p><p class="hl-s">${esc(sentence)}</p></section>${stat4(stats)}</div>
-    <div class="fl-rest">${first ? note('bad', esc(first[1])) : ''}
+    const stats = dl([['Net profit', m(s.np), cl(s.np)], script ? ['Withdrawn', m(s.tk)] : null, ['Return', pc(s.ret), cl(s.ret)], ['Wins / losses', s.w + ' / ' + s.l],
+      ['Risk per trade', m(z0.R) + ' · ' + rp.toFixed(1) + '%', rp > 5 ? 'loss' : ''], ['Trades to hit target', isFinite(tt) ? '~' + tt + ' (plan ' + o.n + ')' : 'Never at this win rate', isFinite(tt) && tt <= o.n ? 'win' : 'loss'], ['Wins needed', isFinite(need) ? need + ' of ' + o.n : '—']].filter(Boolean));
+    const notes = warns(o, rows).map(x => note(x[0] == 'bad' ? 'bad' : x[0] == 'info' ? 'info' : 'warn', esc(x[1]))).join('');
+    return `<div class="fl-top"><section class="headline" aria-label="Result"><p class="hl-l">${esc(hl)}</p><p class="hl-n fl-big" id="fl_big" data-to="${big}">${m(big)}</p><p class="hl-s">${esc(sub)}</p></section><div class="grp fl-statl"><div class="fl-prose">${stats}</div></div></div>
+    <div class="fl-rest">${notes}
     <section class="card"><div class="card-h"><h2>Capital by round</h2></div><div id="fl_ch" class="chartbox"></div><p class="foot fl-leg"><i class="k0"></i>Start <i class="k1"></i>${script ? 'After trades' : 'End'} <i class="k2"></i>Target</p></section>
-    ${more('Round by round', rows.map(roundHtml).join(''), true)}
-        <p class="foot fl-pf">A projection, not advice or a guarantee.</p></div>`;
+    ${cap('view_list', 'Rounds')}<p class="foot fl-rs">Select a round to see its calculation.</p><div class="grp">${rows.map(roundHtml).join('')}</div></div>`;
   }
   const simHtml = () => `<div class="fl-sim"><div class="fl-set">${setupHtml()}</div><div id="fl_out" class="fl-res">${recalc() ? outHtml() : ''}</div></div>`;
   const invalidHtml = () => `<div class="card">${emptyState('calculate', 'Fix the setup first', 'Some setup values are not valid, so there is nothing to simulate yet.', '<button type="button" class="btn" data-a="fltab" data-v="sim">Open the simulator</button>')}</div>`;
