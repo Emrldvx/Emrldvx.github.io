@@ -1,4 +1,4 @@
 {
-  "version": "2026.10.44",
-  "summary": "Status bar and splash colours match the new design."
+  "version": "2026.10.45",
+  "summary": "Fixed the unreadable sidebar in light mode on desktop."
 }
