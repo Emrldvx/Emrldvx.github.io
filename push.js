@@ -54,6 +54,7 @@
     toast(r.ok ? 'Test push sent. It should arrive in a moment.' : r.status == 503 ? 'The server is not set up yet' : r.status == 410 ? 'This phone’s push address expired. Turn it off and on again.' : 'Could not send the test');
   };
   window.pushStatus = async function () {
+    if (/github\.io$/.test(location.hostname)) return null;
     try { const r = await fetch('/api/status', { cache: 'no-store' }); if (!r.ok) throw 0; return await r.json() } catch (e) { return null }
   };
   /* keep the schedule fresh, and drop the setting if the permission was taken away */

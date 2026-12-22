@@ -1006,7 +1006,7 @@ dialog.sh.in.view{opacity:1}
 .ebtn .ms{font-size:1.25rem;width:1.25rem}
 
 /* ===== Playful layer: cream canvas, pastel panels, white pill rows, floating dark nav (Mobbin ref) ===== */
-:root{--bg:#F1EEE3;--card:#FFFFFF;--ink:#1C1C1B;--mute:#6C6A60;--line:#E6E2D3;--acc:#0E8F78;--accb:#FFFFFF;--lk:#0B7A66;--win:#1C9A5B;--loss:#E5484D;--amb:#C2760F;--fill:#EAE6D8;--thumb:#FFFFFF;--on:#FFFFFF;
+:root{--bg:#F1EEE3;--card:#FFFFFF;--ink:#1C1C1B;--mute:#5E5C52;--line:#E6E2D3;--acc:#0A7A66;--accb:#FFFFFF;--lk:#09705E;--win:#167A47;--loss:#C4343A;--amb:#935500;--fill:#EAE6D8;--thumb:#FFFFFF;--on:#FFFFFF;
   --p1:#F9BDEB;--p2:#B1D6F3;--p3:#C3E4A6;--p4:#FBD99B;--nav:#232322;--navfg:#FFFFFF;
   --fs-xs:.6875rem;--fs-s:.75rem;--fs-m:.8125rem;--fs-b:.875rem;--fs-l:.9375rem;--fs-xl:1rem;--fs-2xl:1.1875rem;--fs-3xl:1.5rem;--fs-4xl:2.25rem;
   --r-s:12px;--r-m:20px;--r-l:28px}
@@ -1044,3 +1044,8 @@ dialog.sh{border-radius:28px 28px 0 0}
 .tab.on{color:#fff}
 .fab{background:var(--acc);color:#fff;box-shadow:0 8px 20px rgba(14,143,120,.4)}
 #side{background:var(--bg)}
+
+/* audit fixes: touch targets */
+.chip{min-height:40px}
+.btn.sm{min-height:40px}
+.fab{box-shadow:0 8px 20px rgba(10,122,102,.4)}

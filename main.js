@@ -26,7 +26,7 @@ function alertUser(title, body, tag) {
 const tapBuzz = () => { if (S.vib) buzz(18) };   // a light tick when something is saved
 
 /* ---------- versions: a one-time "what's new" and an update banner for people already running the app ---------- */
-const APP_VER = '2026.10.37';
+const APP_VER = '2026.10.38';
 const WHATS_NEW = [
   ['mail', 'Sign in with email', 'Type your email, then the 6-digit code we send you. No password, and it opens the same account as Google.'],
   ['monitoring', 'A simpler Analytics overview', 'Four key numbers and your best and worst day come first. The full list of stats is one tap away under All stats.'],

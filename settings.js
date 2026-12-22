@@ -175,7 +175,7 @@ const stateWord = i => i.state == 'offline' ? 'Offline' : i.state == 'error' ? '
 const signedIn = i => i.mode == 'in' && i.user;
 /* Email sign-in only shows once the server can send mail (/api/status says emailLogin). */
 let EML = false;
-fetch('/api/status', { cache: 'no-store' }).then(r => r.json()).then(j => { EML = !!(j && j.emailLogin) }).catch(() => { });
+if (!/github\.io$/.test(location.hostname)) fetch('/api/status', { cache: 'no-store' }).then(r => r.json()).then(j => { EML = !!(j && j.emailLogin) }).catch(() => { });
 const gbtn = l => `<button type="button" class="gbtn" data-cl="signin">${GLOGO}<span>${l || 'Continue with Google'}</span></button>${EML ? `<button type="button" class="gbtn ebtn" data-cl="email">${ic('mail')}<span>Continue with email</span></button>` : ''}`;
 function acctBtn() {
   const i = Cloud.info(); if (!i.configured) return hasProfile() ? `<button type="button" class="acb" data-a="profile" aria-label="Your profile">${avatar(null, 36, '')}</button>` : '';
