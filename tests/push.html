@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8"><title>Push API logic tests</title>
+<pre id="out" style="font:14px/1.5 ui-monospace,monospace;padding:16px">running…</pre>
+<script>
+/* Runs the pure parts of api/_lib.js in the browser, with Node's crypto stubbed. */
+(async () => {
+  const src = await (await fetch('../api/_lib.js')).text(), mod = { exports: {} };
+  const crypto = { createHash: () => ({ update: s => ({ digest: () => [...String(s)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7).toString(16).padStart(40, '0') }) }) };
+  new Function('require', 'module', 'exports', 'process', src)(n => n == 'crypto' ? crypto : {}, mod, mod.exports, { env: {} });
+  const L = mod.exports, out = []; let bad = 0; const eq = (a, b, n) => { const ok = JSON.stringify(a) === JSON.stringify(b); if (!ok) bad++; out.push((ok ? 'PASS ' : 'FAIL ') + n + (ok ? '' : ' got ' + JSON.stringify(a))) };
+  const good = { endpoint: 'https://fcm.googleapis.com/fcm/send/abc', keys: { p256dh: 'k', auth: 'a' } };
+  eq(L.validSub(good), true, 'accepts an FCM subscription');
+  eq(L.validSub({ endpoint: 'https://updates.push.services.mozilla.com/wpush/v2/x', keys: { p256dh: 'k', auth: 'a' } }), true, 'accepts a Mozilla subscription');
+  eq(L.validSub({ endpoint: 'https://web.push.apple.com/abc', keys: { p256dh: 'k', auth: 'a' } }), true, 'accepts an Apple subscription');
+  eq(L.validSub({ endpoint: 'https://evil.example.com/x', keys: { p256dh: 'k', auth: 'a' } }), false, 'rejects an unknown host (SSRF guard)');
+  eq(L.validSub({ endpoint: 'http://fcm.googleapis.com/x', keys: { p256dh: 'k', auth: 'a' } }), false, 'rejects plain http');
+  eq(L.validSub({ endpoint: 'https://fcm.googleapis.com.evil.com/x', keys: { p256dh: 'k', auth: 'a' } }), false, 'rejects a lookalike host');
+  eq(L.validSub({ endpoint: good.endpoint }), false, 'rejects missing keys');
+  eq(L.validSub(null), false, 'rejects null');
+  const now = 1e12;
+  const items = L.cleanItems([{ id: 'a1', sym: 'XAUUSD', note: 'sweep', due: now + 6e4 }, { id: 'old', sym: 'X', due: now - 3600e3 }, { id: 'far', sym: 'X', due: now + 5 * 366 * 864e5 }, { id: '', sym: 'X', due: now + 1 }, { id: 'ok-2', sym: 'EURUSD\n', note: 'a'.repeat(500), due: now + 1000 }, 'junk', null], now);
+  eq(items.map(i => i.id), ['a1', 'ok-2'], 'keeps sane near-future items only');
+  eq(items[1].note.length, 200, 'clips long notes'); eq(items[1].sym, 'EURUSD ', 'strips control characters');
+  eq(L.cleanItems(Array.from({ length: 100 }, (_, i) => ({ id: 'i' + i, sym: 'S', due: now + 1000 + i })), now).length, 40, 'caps items per device');
+  eq(L.cleanItems('nope', now), [], 'ignores non-arrays');
+  const cmds = L.scheduleCommands('dev1', good, { snd: 1, vib: 0 }, items, ['dev1:old1']);
+  eq(cmds[0], ['ZREM', 'due', 'dev1:old1'], 'removes the old schedule first'); eq(cmds[1], ['HDEL', 'items', 'dev1:old1'], 'and its details');
+  eq(cmds.filter(c => c[0] == 'ZADD').map(c => [c[2], c[3]]), [[String(now + 6e4), 'dev1:a1'], [String(now + 1000), 'dev1:ok-2']], 'schedules each item by due time');
+  eq(cmds.some(c => c[0] == 'SET' && c[1] == 'sub:dev1' && c.includes('EX')), true, 'stores the subscription with an expiry');
+  eq(L.scheduleCommands('d', good, {}, [], []).some(c => c[0] == 'ZADD'), false, 'no items schedules nothing');
+  const p = JSON.parse(L.payloadFor({ id: 'a1', sym: 'XAUUSD', note: '' }, { snd: 1, vib: 1 }));
+  eq([p.title, p.body, p.tag, p.vib, p.silent], ['Watchlist: XAUUSD', 'Time to check in', 'w-a1', true, false], 'payload defaults');
+  eq(JSON.parse(L.payloadFor({ id: 'z', sym: 'S', note: 'n' }, { snd: 0, vib: 0 })).silent, true, 'payload is silent when both are off');
+  eq(JSON.parse(L.payloadFor({ id: 'z', sym: 'S', note: 'n' }, { snd: 1, vib: 0 })).vib, false, 'payload honours vibration off');
+  document.getElementById('out').textContent = out.join('\n') + '\n\n' + (bad ? bad + ' FAILED' : 'ALL ' + out.length + ' PASSED');
+})();
+</script>

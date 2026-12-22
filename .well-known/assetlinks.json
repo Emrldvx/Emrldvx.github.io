@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.vercel.kiro_vert.twa",
+        "sha256_cert_fingerprints": ["77:F5:C9:A0:F7:E0:1D:6F:C8:76:D1:12:06:A9:62:23:51:1D:1B:10:8A:7C:91:D4:CD:21:20:72:27:12:E0:D5"]
+      }
+    }]

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#000000">
+<title>Track record · Kiroku</title>
+<link rel="icon" href="../icon.svg?v=hanko" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=hanko">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#F3F5F2;--card:#fff;--ink:#0F2A22;--mute:#4A6A5F;--line:#D5DDD8;--acc:#C93E12;--win:#1B7A55;--loss:#B3263B;--lk:#8A5420}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#0F2A22;--ink:#fff;--mute:#A8C7BC;--line:#24483D;--acc:#F0602C;--win:#5FD3A3;--loss:#FF7A85;--lk:#E8C79A}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:720px;margin:0 auto;padding:28px 16px 56px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600;margin-bottom:28px}.brand .logo{flex:none;display:block}
+h1{font-size:clamp(1.6rem,5vw,2.2rem);margin:0;letter-spacing:-.02em;line-height:1.15}.sub{color:var(--mute);margin:6px 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}.stat small{display:block;color:var(--mute);font-size:.8rem}.stat b{font-size:1.5rem;letter-spacing:-.02em}
+.win{color:var(--win)}.loss{color:var(--loss)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}.card h2{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+svg{display:block;width:100%;height:auto}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th{color:var(--mute);font-weight:500;text-align:right;font-size:.8rem}th:first-child,td:first-child{text-align:left}td{text-align:right;padding:9px 0;border-top:1px solid var(--line)}
+.note{color:var(--mute);font-size:.82rem;margin-top:22px}.cta{display:inline-block;margin-top:14px;padding:12px 20px;border-radius:999px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600}
+@media(prefers-color-scheme:dark){.cta{color:#0B1F19}}
+.msg{text-align:center;padding:60px 10px;color:var(--mute)}
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite"><p class="msg">Loading…</p></main>
+<script src="../firebase-config.js"></script>
+<script type="module" src="track.js"></script>
+</body>
+</html>

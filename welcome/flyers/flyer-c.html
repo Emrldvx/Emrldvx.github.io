@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1080"><title>Kiroku flyer · Flip it before you risk it</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400..500,0..1,0&family=Poppins:wght@400;500;600;700;800&icon_names=add,android,arrow_downward,arrow_forward,battery_full,bolt,calculate,check_circle,cloud_off,content_cut,date_range,flag,install_mobile,leaderboard,local_fire_department,lock,menu_book,monitoring,notifications_active,qr_code_scanner,rocket_launch,rule,settings,signal_cellular_alt,sync,today,trending_up,tune,verified_user,vibration,visibility,warning,wifi,workspace_premium&display=swap"><link rel="stylesheet" href="flyer.css">
+<style>
+.c{background:radial-gradient(70% 50% at 0% 0%,#0F8F86,transparent 60%),radial-gradient(70% 60% at 100% 100%,#5B3DD6,transparent 60%),#05060A;color:#fff}
+.c::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(70% 55% at 50% 30%,#000,transparent 80%);-webkit-mask-image:radial-gradient(70% 55% at 50% 30%,#000,transparent 80%);z-index:-1}
+.c .top{position:absolute;left:70px;top:60px}.c h1{position:absolute;left:70px;top:160px;font-size:104px;width:600px}
+.c .sub{position:absolute;left:74px;top:520px;width:440px;font-size:28px;line-height:1.4;color:rgba(255,255,255,.82)}
+.c .p1{left:600px;top:150px;transform:rotate(-9deg);transform-origin:top left}
+.sl{position:absolute;left:50px;top:735px;width:520px;border-radius:38px;padding:24px 30px;z-index:6;transform:rotate(-3deg);background:rgba(18,22,40,.55)}
+.sl .f{margin-bottom:16px}.sl .f:last-of-type{margin-bottom:0}.sl label{display:flex;justify-content:space-between;font-size:24px;color:#B8C4E0;margin-bottom:12px}.sl label b{color:#fff}
+.sl .t{height:10px;border-radius:6px;background:linear-gradient(90deg,#2F8BFF,#27E3C2);position:relative}.sl .t i{position:absolute;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#fff;box-shadow:0 0 0 8px rgba(47,139,255,.35)}
+.sl .big{display:flex;gap:16px;margin-top:26px}.sl .big div{flex:1;padding:16px 18px;border-radius:22px;background:rgba(47,139,255,.16);border:1.5px solid rgba(47,139,255,.4)}.sl .big small{display:block;font-size:18px;color:#A9C9F5}.sl .big b{font-size:42px;font-weight:700}
+.steps{position:absolute;left:70px;right:70px;top:1068px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.steps div{padding:20px 22px;border-radius:30px;font-size:24px;line-height:1.3;position:relative}.steps .n{position:absolute;right:20px;top:8px;font-size:70px;font-weight:800;color:rgba(255,255,255,.1)}.steps .ms{font-size:46px;color:#8CC4FF;display:block;margin-bottom:10px}.steps b{display:block;font-size:27px;margin-bottom:4px}
+.c .qrcard{left:auto;right:56px;top:640px;transform:scale(.78) rotate(3deg);transform-origin:top right}
+</style></head><body><div class="flyer c">
+<div class="top"><div class="brand"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="116" fill="#0071E3"/><path d="M176 134v244M352 134 212 256l140 122" fill="none" stroke="#fff" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Kiroku</span></div></div>
+<h1>Flip it <span class="grad">before you risk it.</span></h1>
+<p class="sub">Run the Trading Flip script on your own win rate, then see the odds before a single trade.</p>
+<div class="phone p1"><div class="island"></div><div class="scr dark" data-screen="flip"></div></div>
+<div class="sl glass"><div class="f"><label><span>Win rate</span><b>30%</b></label><div class="t"><i style="left:36%"></i></div></div><div class="f"><label><span>Reward per $1 risked</span><b>5 : 1</b></label><div class="t"><i style="left:44%"></i></div></div><div class="big"><div><small>Take-home</small><b>$8,100</b></div><div><small>Chance of profit</small><b>94%</b></div></div></div>
+<div class="qrcard"><div class="qr" data-url="https://kiro-vert.vercel.app/welcome/"></div><div><b>Get the<br>Android app</b><span>kiro-vert.vercel.app</span></div></div>
+<div class="steps"><div class="glass"><span class="n">1</span><span class="ms">qr_code_scanner</span><b>Scan</b>Open the page on your phone</div><div class="glass"><span class="n">2</span><span class="ms">android</span><b>Download</b>Tap Download for Android</div><div class="glass"><span class="n">3</span><span class="ms f">bolt</span><b>Install</b>Allow it once, then trade</div></div>
+<p style="position:absolute;left:70px;bottom:22px;font-size:19px;color:rgba(255,255,255,.55)">Sample figures. Projections, not financial advice.</p>
+</div><script src="vendor/qrcode.js"></script><script src="screens.js"></script></body></html>

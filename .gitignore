@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+.vercel/
+*.keystore
+signing-key-info.txt
+.claude/
+MARKET-POSITIONING.md
+push-secrets.txt

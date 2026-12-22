@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kiroku · Trade your plan. Track your discipline.</title>
+<meta name="description" content="Kiroku is a trading journal that scores how well you followed your rules, not just whether you made money. Find your best pair, stress-test your plan with the Flip calculator, and install it free on your phone.">
+<meta name="theme-color" content="#FBF1DC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Kiroku · Trade your plan. Track your discipline.">
+<meta property="og:description" content="A trading journal that scores your discipline. Best-pair analytics, a Flip calculator, and a free phone app.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script>/* apply a saved theme before first paint */try{var t=localStorage.getItem('kiroku_site_theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&family=Poppins:wght@400;500;600;700&icon_names=add,android,arrow_downward,arrow_upward,calculate,check,checklist,chevron_right,close,cloud_off,cloud_sync,dark_mode,desktop_windows,devices,donut_large,edit_note,info,install_mobile,ios_share,laptop_mac,leaderboard,light_mode,local_fire_department,lock,menu,menu_book,monitoring,notifications,notifications_active,open_in_new,phone_iphone,query_stats,rule,tablet_mac,today,trending_down,trending_up,verified_user,vibration,visibility_off,volume_up,workspace_premium&display=swap">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/sections.css">
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="k-logo" viewBox="0 0 512 512"><rect width="512" height="512" rx="116" fill="#F9DBAC"/><circle cx="256" cy="256" r="216" fill="none" stroke="#E5472E" stroke-width="11"/><circle cx="256" cy="256" r="186" fill="#E5472E"/><path d="M200 166V346M200 256L306 172M200 256L312 346" fill="none" stroke="#FFF6E4" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+
+<!-- thin global bar -->
+<div class="globalbar">
+  <div class="wrap gb-in">
+    <a class="brand" href="#top" aria-label="Kiroku home"><svg class="logo" aria-hidden="true"><use href="#k-logo"/></svg><span>Kiroku</span></a>
+    <p class="gb-note">Free · Works offline · Syncs with Google</p>
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch to dark theme"><span class="ms" aria-hidden="true">dark_mode</span></button>
+  </div>
+</div>
+
+<!-- product sub-bar: sticks -->
+<header class="localnav" id="nav">
+  <div class="wrap ln-in">
+    <a class="ln-title" href="#top">Trading journal</a>
+    <nav class="links" id="links" aria-label="Sections">
+      <a href="#discipline">Discipline</a><a href="#features">Features</a><a href="#pairs">Pairs</a><a href="#flip">Flip</a><a href="#install">Install</a><a href="#faq">FAQ</a>
+    </nav>
+    <button class="iconbtn burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links"><span class="ms" aria-hidden="true">menu</span></button>
+    <a class="btn btn-sm" href="../" data-open>Launch app</a>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+</header>
+
+<main id="top" tabindex="-1">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-copy">
+    <p class="eyebrow reveal">Kiroku</p>
+    <h1 class="reveal">Trade your plan.<br><span class="soft">Track your discipline.</span></h1>
+    <p class="lede reveal">A trading journal that scores how well you followed your rules, not just whether you made money. Find the pair that actually pays you, and project your next rounds before you risk a cent.</p>
+    <div class="cta reveal">
+      <a class="btn btn-lg" href="../" data-open>Launch app</a>
+      <a class="link" href="#install">Get the Android app<span class="ms" aria-hidden="true">chevron_right</span></a>
+    </div>
+  </div>
+
+  <div class="stage reveal" id="stage">
+    <aside class="float f1" aria-hidden="true"><span class="ms ok">verified_user</span><div><small>Rules followed</small><b>92%</b></div></aside>
+    <aside class="float f2" aria-hidden="true"><span class="ms">workspace_premium</span><div><small>Best pair</small><b>XAUUSD</b></div></aside>
+    <aside class="float f3" aria-hidden="true"><span class="ms fire">local_fire_department</span><div><small>Discipline streak</small><b>9 days</b></div></aside>
+
+    <div class="phone" id="phone">
+      <div class="scr">
+        <div class="sb" aria-hidden="true"><span>9:41</span><i></i></div>
+        <div class="panels">
+          <section class="panel on" id="p-today" role="tabpanel" aria-labelledby="t-today">
+            <p class="p-eb">Friday</p><h2 class="p-h">Good evening</h2>
+            <div class="p-card p-score"><div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="rt" cx="60" cy="60" r="52"/><circle class="rp" cx="60" cy="60" r="52" style="--v:.88"/></svg><b>88%</b></div><div><strong>Excellent</strong><small>8 of 9 rules followed</small></div></div>
+            <ul class="p-list"><li><span class="ms" aria-hidden="true">trending_up</span><span>Today</span><b class="up">+1.8R</b></li><li><span class="ms" aria-hidden="true">local_fire_department</span><span>Streak</span><b>9 days</b></li><li><span class="ms" aria-hidden="true">rule</span><span>Trades left</span><b>1 of 3</b></li></ul>
+            <ol class="p-week" aria-label="Discipline this week"><li class="hit"><i></i>M</li><li class="hit"><i></i>T</li><li class="miss"><i></i>W</li><li class="hit"><i></i>T</li><li class="now"><i></i>F</li><li><i></i>S</li><li><i></i>S</li></ol>
+          </section>
+          <section class="panel" id="p-journal" role="tabpanel" aria-labelledby="t-journal" hidden>
+            <p class="p-eb">This week</p><h2 class="p-h">Journal</h2>
+            <ul class="p-trades">
+              <li><div><b>XAUUSD</b><small>Long · London</small></div><span class="chip good">100%</span><b class="up">+2.1R</b></li>
+              <li><div><b>NAS100</b><small>Short · New York</small></div><span class="chip good">89%</span><b class="up">+0.9R</b></li>
+              <li><div><b>GBPJPY</b><small>Long · Asia</small></div><span class="chip bad">56%</span><b class="down">−1.0R</b></li>
+              <li><div><b>EURUSD</b><small>Short · London</small></div><span class="chip good">100%</span><b class="up">+1.2R</b></li>
+            </ul>
+          </section>
+          <section class="panel" id="p-stats" role="tabpanel" aria-labelledby="t-stats" hidden>
+            <p class="p-eb">Last 7 days</p><h2 class="p-h">Stats</h2>
+            <div class="p-card"><small>Result by day</small><div class="p-bars" aria-hidden="true"><i style="--h:42%"></i><i style="--h:68%"></i><i class="neg" style="--h:30%"></i><i style="--h:55%"></i><i style="--h:86%"></i><i class="neg" style="--h:18%"></i><i style="--h:62%"></i></div></div>
+            <ul class="p-list"><li><span class="ms" aria-hidden="true">workspace_premium</span><span>Best pair</span><b>XAUUSD</b></li><li><span class="ms" aria-hidden="true">donut_large</span><span>Average score</span><b>91%</b></li></ul>
+          </section>
+        </div>
+        <div class="tabs" role="tablist" aria-label="App preview">
+          <button role="tab" id="t-today" aria-controls="p-today" aria-selected="true" class="on"><span class="ms" aria-hidden="true">today</span>Today</button>
+          <button role="tab" id="t-journal" aria-controls="p-journal" aria-selected="false" tabindex="-1"><span class="ms" aria-hidden="true">menu_book</span>Journal</button>
+          <button role="tab" id="t-stats" aria-controls="p-stats" aria-selected="false" tabindex="-1"><span class="ms" aria-hidden="true">monitoring</span>Stats</button>
+        </div>
+      </div>
+    </div>
+    <p class="stage-note">Tap the tabs. Sample data.</p>
+  </div>
+</section>
+
+<!-- AT A GLANCE -->
+<section class="glance wrap" aria-label="Kiroku at a glance">
+  <div class="stat reveal"><b><span data-count="9">9</span></b><span>rules checked on every trade, by default</span></div>
+  <div class="stat reveal"><b><span data-count="4">4</span></b><span>analytics lenses: overview, rules, patterns, pairs</span></div>
+  <div class="stat reveal"><b><span data-count="0">0</span></b><span>ads, trackers or data sold</span></div>
+  <div class="stat reveal"><b><span data-count="1">1</span><small>tap</small></b><span>to install on Android</span></div>
+</section>
+
+<!-- WHY -->
+<section class="sec wrap" id="why">
+  <header class="sec-h reveal"><h2>Why Kiroku. <span class="soft">A sync records what happened. Kiroku changes what happens next.</span></h2></header>
+  <div class="steps">
+    <article class="tile reveal"><span class="ms" aria-hidden="true">rule</span><h3>It works before the trade</h3><p>Check your rules, see your daily limit, and get a rules-followed score. An imported history can only show you the damage afterwards.</p></article>
+    <article class="tile reveal"><span class="ms" aria-hidden="true">monitoring</span><h3>It tracks you, not only the P&amp;L</h3><p>Log how you felt, the setups you missed, and which rule you skip most. See what each skipped rule costs you.</p></article>
+    <article class="tile reveal"><span class="ms" aria-hidden="true">phone_iphone</span><h3>Built for your phone</h3><p>Installs in one tap, works offline, has a one-handed add button, a fingerprint lock, and reminders even when the app is closed.</p></article>
+  </div>
+  <p class="fine reveal why-note">No broker sync, by design. Kiroku never asks for your broker login, and your journal stays yours.</p>
+</section>
+
+<!-- DISCIPLINE: interactive -->
+<section class="sec wrap" id="discipline">
+  <header class="sec-h reveal"><h2>Discipline score. <span class="soft">Tick your rules, see your grade.</span></h2></header>
+  <div class="tile split reveal">
+    <div class="rules">
+      <p class="tile-eb">Try it</p>
+      <h3>Before each entry, check what you actually did.</h3>
+      <ul class="checks" id="checks" aria-label="Rules for this trade"></ul>
+      <div class="rules-foot"><button class="link" id="rulesAll" type="button">Tick all</button><button class="link" id="rulesNone" type="button">Clear</button></div>
+    </div>
+    <div class="scorebox" aria-live="polite">
+      <div class="ring big"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="rt" cx="60" cy="60" r="52"/><circle class="rp" cx="60" cy="60" r="52" id="scoreRing"/></svg><b id="scoreNum">89%</b></div>
+      <strong id="scoreGrade">Good</strong>
+      <p id="scoreLine">8 of 9 rules followed.</p>
+      <p class="fine" id="scoreHint">Kiroku scores every trade and every day this way. Profit tells you what happened. Discipline tells you what will keep happening.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="sec wrap" id="features">
+  <header class="sec-h reveal"><h2>Features. <span class="soft">Built to make you a consistent trader.</span></h2></header>
+  <div class="bento">
+    <article class="tile t-wide reveal">
+      <p class="tile-eb">Rules you own</p>
+      <h3>Your strategy, your checklist.</h3>
+      <p>Start with nine sensible rules, then rewrite them. Each strategy keeps its own list.</p>
+      <ul class="pills"><li>Identified setup</li><li>HTF bias confirmed</li><li>Stop loss defined</li><li>Risk within limit</li><li>No revenge trade</li></ul>
+    </article>
+    <article class="tile t-dark reveal">
+      <p class="tile-eb">Missed trades</p>
+      <h3>See what hesitation costs.</h3>
+      <p>Log the setups you skipped and why.</p>
+      <span class="ms tile-ic" aria-hidden="true">visibility_off</span>
+    </article>
+    <article class="tile reveal">
+      <p class="tile-eb">Flip calculator</p>
+      <h3>Stress-test your plan.</h3>
+      <p>See what your own win rate and reward ratio really compound to.</p>
+      <svg class="spark" viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true"><path class="area" d="M0 80 L50 70 L100 58 L150 44 L200 28 L250 16 L300 6 L300 90 L0 90Z"/><path class="line" pathLength="1" d="M0 80 L50 70 L100 58 L150 44 L200 28 L250 16 L300 6"/></svg>
+      <a class="link" href="#flip">Try the maths<span class="ms" aria-hidden="true">chevron_right</span></a>
+    </article>
+    <article class="tile reveal">
+      <p class="tile-eb">Alerts</p>
+      <h3>A reminder you can feel.</h3>
+      <p>Chime, vibration and a phone notification.</p>
+      <button class="btn btn-tint" id="demo" type="button"><span class="ms" aria-hidden="true">notifications_active</span>Feel an alert</button>
+      <p class="fine" id="demoNote" role="status"></p>
+    </article>
+    <article class="tile t-wide reveal">
+      <p class="tile-eb">Local first</p>
+      <h3>Works offline. Synced if you want.</h3>
+      <p>Everything runs in your browser. Sign in with Google to open your journal on any device.</p>
+      <ul class="devices"><li><span class="ms" aria-hidden="true">phone_iphone</span>Phone</li><li><span class="ms" aria-hidden="true">tablet_mac</span>Tablet</li><li><span class="ms" aria-hidden="true">laptop_mac</span>Laptop</li></ul>
+    </article>
+  </div>
+  <ul class="trust reveal"><li><span class="ms" aria-hidden="true">verified_user</span>No ads or trackers</li><li><span class="ms" aria-hidden="true">cloud_off</span>Offline first</li><li><span class="ms" aria-hidden="true">lock</span>Your data is yours</li></ul>
+</section>
+
+<!-- PAIRS: interactive -->
+<section class="sec wrap" id="pairs">
+  <header class="sec-h reveal"><h2>Pairs. <span class="soft">Find the one that actually pays you.</span></h2></header>
+  <div class="tile reveal">
+    <div class="pairs-top">
+      <p>Pairs ranks every instrument by average R, flags the ones to cut, and sends the best to Flip.</p>
+      <div class="seg" role="group" aria-label="Sort pairs"><button type="button" class="on" aria-pressed="true" data-sort="best">Best first</button><button type="button" aria-pressed="false" data-sort="worst">Worst first</button></div>
+    </div>
+    <ol class="rank" id="rank"></ol>
+    <p class="fine">Sample data to show how Pairs reads. Your own trades fill it in.</p>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="sec wrap">
+  <header class="sec-h reveal"><h2>How it works. <span class="soft">Three steps. Thirty seconds.</span></h2></header>
+  <ol class="steps">
+    <li class="tile reveal"><span class="n">1</span><span class="ms" aria-hidden="true">checklist</span><h3>Check your rules</h3><p>Tick the rules you followed before you enter.</p></li>
+    <li class="tile reveal"><span class="n">2</span><span class="ms" aria-hidden="true">edit_note</span><h3>Log the result</h3><p>Instrument, direction, R or P&amp;L. Quick R chips do the typing.</p></li>
+    <li class="tile reveal"><span class="n">3</span><span class="ms" aria-hidden="true">query_stats</span><h3>See what works</h3><p>Rules, patterns and pairs show where your edge really is.</p></li>
+  </ol>
+</section>
+
+<!-- FLIP -->
+<section class="sec wrap" id="flip">
+  <header class="sec-h reveal"><h2>Flip calculator. <span class="soft">A stress test, not a promise.</span></h2></header>
+  <div class="tile split flip reveal">
+    <div class="flip-copy">
+      <p>See what a win rate and a reward ratio really compound to. In Realistic mode each round starts from what the trades <b>actually earned</b>, so losing trades show up where they belong.</p>
+      <p class="note"><span class="ms" aria-hidden="true">info</span><span>Illustrative only: the same win rate every round and no costs. Real results vary, and most setups lose money. If expectancy is below zero, the plan loses over time.</span></p>
+      <a class="link" href="../#/flip" data-open>Open the full calculator<span class="ms" aria-hidden="true">chevron_right</span></a>
+    </div>
+    <form class="calc" aria-label="Flip calculator demo" onsubmit="return false">
+      <div class="mdl" role="radiogroup" aria-label="Maths">
+        <button type="button" role="radio" aria-checked="true" class="on" data-m="real">Realistic</button>
+        <button type="button" role="radio" aria-checked="false" data-m="script">Strategy script</button>
+      </div>
+      <div class="field"><label for="dCap">Starting capital</label><div class="inp"><span aria-hidden="true">$</span><input id="dCap" type="number" inputmode="decimal" min="1" value="100" aria-describedby="capErr"></div><p class="err" id="capErr" role="alert"></p></div>
+      <div class="field"><label for="dRR"><span>Reward per $1 risked</span><output for="dRR"><b id="vRR">2</b> : 1</output></label><input id="dRR" type="range" min="1" max="10" step="0.5" value="2"></div>
+      <div class="field"><label for="dN"><span>Trades per round</span><output for="dN"><b id="vN">20</b></output></label><input id="dN" type="range" min="4" max="30" step="1" value="20"></div>
+      <div class="field"><label for="dWR"><span>Win rate</span><output for="dWR"><b id="vWR">40</b>%</output></label><input id="dWR" type="range" min="10" max="70" step="1" value="40"></div>
+      <div class="out" aria-live="polite"><div><small id="oTakeL">Capital after 4 rounds</small><b id="oTake">$0</b></div><div><small id="oHitL">Expectancy per trade</small><b id="oHit">0R</b></div></div>
+      <p class="warn" id="oWarn" role="status" hidden></p>
+      <ul class="rounds" id="oRounds"></ul>
+    </form>
+  </div>
+</section>
+
+<!-- INSTALL: interactive picker -->
+<section class="sec wrap" id="install">
+  <header class="sec-h reveal"><h2>Get the app. <span class="soft">Take Kiroku with you.</span></h2></header>
+  <div class="tile install reveal">
+    <div class="seg" role="tablist" aria-label="Choose your device">
+      <button type="button" role="tab" id="i-android" aria-controls="ip-android" aria-selected="true" class="on"><span class="ms" aria-hidden="true">android</span>Android</button>
+      <button type="button" role="tab" id="i-ios" aria-controls="ip-ios" aria-selected="false" tabindex="-1"><span class="ms" aria-hidden="true">phone_iphone</span>iPhone</button>
+      <button type="button" role="tab" id="i-desktop" aria-controls="ip-desktop" aria-selected="false" tabindex="-1"><span class="ms" aria-hidden="true">desktop_windows</span>Desktop</button>
+    </div>
+    <div class="ipanel on" id="ip-android" role="tabpanel" aria-labelledby="i-android">
+      <h3>Install it on Android in one tap.</h3>
+      <ol class="inst-steps"><li>Open this page on your Android phone and tap Download.</li><li>Open the file and allow installs from your browser if asked.</li><li>Tap Install. Kiroku appears with your other apps.</li></ol>
+      <a class="btn btn-lg" href="../downloads/kiroku.apk" download="kiroku.apk"><span class="ms" aria-hidden="true">android</span>Download for Android</a>
+      <p class="fine">Only install the APK from this page.</p>
+    </div>
+    <div class="ipanel" id="ip-ios" role="tabpanel" aria-labelledby="i-ios" hidden>
+      <h3>Add it to your iPhone home screen.</h3>
+      <ol class="inst-steps"><li>Open Kiroku in Safari.</li><li>Tap Share <span class="ms" aria-hidden="true">ios_share</span>.</li><li>Tap Add to Home Screen.</li></ol>
+      <a class="btn btn-lg" href="../" data-open>Open Kiroku</a>
+      <p class="fine">It opens instantly and works without a connection.</p>
+    </div>
+    <div class="ipanel" id="ip-desktop" role="tabpanel" aria-labelledby="i-desktop" hidden>
+      <h3>Install from your browser.</h3>
+      <ol class="inst-steps"><li>Open Kiroku in Chrome or Edge.</li><li>Choose Install app from the browser menu, or use the button below.</li><li>Kiroku opens in its own window.</li></ol>
+      <button class="btn btn-lg" id="pwa" type="button"><span class="ms" aria-hidden="true">install_mobile</span>Install from browser</button>
+      <p class="fine" id="pwaNote" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec wrap narrow" id="faq">
+  <header class="sec-h reveal"><h2>Questions. <span class="soft">Straight answers.</span></h2></header>
+  <div class="qa reveal">
+    <details name="faq"><summary>Does Kiroku sync with MT5 or my broker?<span class="ms" aria-hidden="true">add</span></summary><p>No, and that is on purpose. Kiroku never connects to a broker or asks for a login. It is built for the part a sync cannot do: checking your rules before you enter and scoring how well you followed them. Importing history is something that may come later.</p></details>
+    <details name="faq"><summary>Is Kiroku connected to my broker?<span class="ms" aria-hidden="true">add</span></summary><p>No. You log trades yourself. Kiroku never places orders, holds money or asks for broker keys.</p></details>
+    <details name="faq"><summary>Where is my data stored?<span class="ms" aria-hidden="true">add</span></summary><p>On your device first. If you sign in with Google, your journal is also saved to your own private space so it opens on other devices. There are no ads and no tracking scripts.</p></details>
+    <details name="faq"><summary>Is the Android app safe to install?<span class="ms" aria-hidden="true">add</span></summary><p>It is a signed wrapper that opens Kiroku, built with the free PWABuilder tool. Android will warn you about installing outside Google Play, which is normal. Only install it from this page.</p></details>
+    <details name="faq"><summary>Is this financial advice?<span class="ms" aria-hidden="true">add</span></summary><p>No. Scores, charts and projections are tools to understand your own behaviour. Nothing here recommends buying or selling anything.</p></details>
+    <details name="faq"><summary>Why does Flip start in Realistic mode?<span class="ms" aria-hidden="true">add</span></summary><p>The original Trading Flip script credits the full target to each round even when the trades fell short of it, which overstates what you would end up with. Realistic mode starts each round from what the trades actually earned. The script is still there so you can compare, and Flip warns when it is optimistic.</p></details>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final wrap reveal">
+  <div class="tile t-dark final-in"><h2>Make discipline your edge.</h2><p>Start logging in under a minute. No account needed.</p><a class="btn btn-lg" href="../" data-open>Launch Kiroku</a></div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="footnote">Sample figures on this page are illustrative. Kiroku is a journaling tool and is not financial advice. Icons: Google Material Symbols.</p>
+    <div class="foot-in">
+      <a class="brand" href="#top"><svg class="logo" aria-hidden="true"><use href="#k-logo"/></svg><span>Kiroku</span></a>
+      <nav aria-label="Footer"><a href="../">Open the app</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="flyers/">Flyers</a></nav>
+    </div>
+  </div>
+</footer>
+<script type="module" src="js/main.js"></script>
+<button class="totop" id="totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</body>
+</html>
