@@ -54,7 +54,7 @@ function addHtml() {
   const A = S.accs.filter(a => !a.arch), st = strat(D.st), rs = st.rules.filter(r => r.on), rc = recentInstr(), opt = (arr, cur, f) => arr.map(a => `<option value="${a.id}" ${cur == a.id ? 'selected' : ''}>${esc(f(a))}</option>`).join('');
   const more = D.emo.length || D.notes || D.b || D.a || D._more;
   const shot = (k, l) => D[k] ? `<div class="shot"><img src="${D[k]}" alt="${l} chart"><button type="button" class="ib sm x" data-a="rmimg" data-k="${k}" aria-label="Remove ${l.toLowerCase()} chart">${ic('close')}</button></div>`
-    : `<label class="shot add"><input type="file" accept="image/png,image/jpeg,image/webp" data-f="${k}" class="vis-h">${ic('add_photo_alternate')}<span>${l} chart</span></label>`;
+    : `<label class="shot add"><input type="file" accept="image/png,image/jpeg,image/webp" data-f="${k}" class="vis-h">${ic('add_photo_alternate')}<span>Upload ${l.toLowerCase()} chart</span></label>`;
   return sheetBar(D.edit ? 'Edit trade' : 'New trade', `<button type="button" class="btn sm" data-a="save" id="f_save" ${D.instr.trim() ? '' : 'disabled'}>Save</button>`) + `<div class="sh-scroll"><div class="sh-in">
   <div class="grp">
    <label class="row"><span class="row-l">Instrument</span><input id="f_i" class="row-in" value="${esc(D.instr)}" placeholder="XAUUSD" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></label>
@@ -73,10 +73,11 @@ function addHtml() {
   <p class="foot">R is what you risked on the trade: +2R means you made twice that, −1R means you lost it. Enter R or P&amp;L and the other is worked out from your balance and risk.</p>
   <div class="cap-r"><h3 class="cap">Before entry</h3><b class="score" id="sc" data-v="${Math.round(aScore())}">${Math.round(aScore())}%</b></div>
   <div class="grp" role="group" aria-label="Rules to check before entry">${rs.length ? rs.map(r => `<button type="button" class="row chk${D.chk[r.id] ? ' on' : ''}" role="checkbox" aria-checked="${!!D.chk[r.id]}" data-a="chk" data-v="${r.id}"><i class="cb">${ic('check')}</i><span class="row-l">${esc(r.t)}</span></button>`).join('') : '<p class="row mute">No active rules for this strategy. Add some in Settings.</p>'}</div>
-  <details class="more" id="f_more" ${more ? 'open' : ''}><summary class="row row-sum"><span class="row-l">More details</span><span class="row-v mute">Feelings, notes, charts</span>${ic('keyboard_arrow_down', 'row-ch')}</summary>
+  <h3 class="cap">Charts</h3><div class="shots">${shot('b', 'Before')}${shot('a', 'After')}</div>
+  <p class="foot">Upload screenshots from your gallery or camera. They stay on this device.</p>
+  <details class="more" id="f_more" ${more ? 'open' : ''}><summary class="row row-sum"><span class="row-l">More details</span><span class="row-v mute">Feelings and notes</span>${ic('keyboard_arrow_down', 'row-ch')}</summary>
    <h3 class="cap">How did you feel?</h3><div class="chips pad0" role="group" aria-label="Feelings">${EMO.map((e, i) => `<button type="button" class="chip${D.emo.includes(e) ? ' on' : ''}" aria-pressed="${D.emo.includes(e)}" data-a="emo" data-v="${i}">${e}</button>`).join('')}</div>
    <h3 class="cap">Notes</h3><div class="grp"><textarea id="f_n" class="area" aria-label="Notes" placeholder="What happened?">${esc(D.notes)}</textarea></div>
-   <h3 class="cap">Charts</h3><div class="shots">${shot('b', 'Before')}${shot('a', 'After')}</div>
   </details></div></div>`;
 }
 function drawAdd(first) {
@@ -166,8 +167,8 @@ function missHtml() {
   <div class="grp"><div class="row seg-row">${seg('Outcome if taken', [['win', 'Win', 'w'], ['loss', 'Loss', 'l'], ['unk', 'Unsure', '']], x.res, 'mres', 'full')}</div>
    <label class="row"><span class="row-l">Result in R</span><input id="m_r" class="row-in" type="number" step="any" inputmode="decimal" value="${esc(x.r)}" placeholder="${x.res == 'loss' ? '-1' : 'e.g. 4'}"></label></div>
   <h3 class="cap">Why didn’t you take it?</h3><div class="chips pad0" role="group" aria-label="Reasons">${WHY.map((w, i) => `<button type="button" class="chip${x.why.includes(w) ? ' on' : ''}" aria-pressed="${x.why.includes(w)}" data-a="mwhy" data-v="${i}">${esc(w)}</button>`).join('')}</div>
+  <h3 class="cap">Chart</h3>${x.img ? `<div class="shot wide-shot"><img src="${x.img}" alt="Chart screenshot"><button type="button" class="ib sm x" data-a="mrmimg" aria-label="Remove chart">${ic('close')}</button></div>` : `<label class="shot add wide-shot"><input type="file" accept="image/png,image/jpeg,image/webp" data-mf class="vis-h">${ic('add_photo_alternate')}<span>Upload chart screenshot</span></label>`}
   <h3 class="cap">Notes</h3><div class="grp"><textarea id="m_n" class="area" aria-label="Notes" placeholder="What was going on? What will you do differently?">${esc(x.notes)}</textarea></div>
-  <h3 class="cap">Chart</h3>${x.img ? `<div class="shot wide-shot"><img src="${x.img}" alt="Chart screenshot"><button type="button" class="ib sm x" data-a="mrmimg" aria-label="Remove chart">${ic('close')}</button></div>` : `<label class="shot add wide-shot"><input type="file" accept="image/png,image/jpeg,image/webp" data-mf class="vis-h">${ic('add_photo_alternate')}<span>Add chart screenshot</span></label>`}
   <p class="foot">A setup you saw but didn’t take. Capture what happened while it’s fresh.</p></div></div>`;
 }
 function drawMiss(first) {
